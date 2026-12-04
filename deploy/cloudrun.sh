@@ -16,7 +16,7 @@
 #   CPU=1                                # default 1 for scale-to-zero, or 0.5 when SCALE_TO_ZERO=false
 #   MEMORY=1Gi                           # default 1Gi for scale-to-zero, or 512Mi when SCALE_TO_ZERO=false
 #   GEMINI_MODEL=gemini-3.8-flash
-#   GEMINI_MODEL_FALLBACKS=gemini-3.5-flash,gemini-3.5-flash-lite   # tried if the primary is retired/unavailable
+#   GEMINI_MODEL_FALLBACKS=gemini-3.7-flash,gemini-3.5-flash-lite   # tried if the primary is retired/unavailable
 #   GEMINI_BRIEFING_INTERVAL_MS=1800000  # 30 min default (~$1.20/mo if always on)
 #   USE_VERTEXAI=true                    # true: Vertex AI ADC (no API key); false: use GEMINI_SECRET
 #   GEMINI_SECRET=gemini-api-key         # Secret Manager secret name when USE_VERTEXAI=false
@@ -34,7 +34,7 @@ REPO="${REPO:-living-tralee}"
 CITY_BUCKET="${CITY_BUCKET:-living-tralee-city-${PROJECT_ID}}"
 SCALE_TO_ZERO="${SCALE_TO_ZERO:-true}"
 GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.8-flash}"
-GEMINI_MODEL_FALLBACKS="${GEMINI_MODEL_FALLBACKS:-gemini-3.5-flash,gemini-3.5-flash-lite}"
+GEMINI_MODEL_FALLBACKS="${GEMINI_MODEL_FALLBACKS:-gemini-3.7-flash,gemini-3.5-flash-lite}"
 GEMINI_BRIEFING_INTERVAL_MS="${GEMINI_BRIEFING_INTERVAL_MS:-1800000}"
 USE_VERTEXAI="${USE_VERTEXAI:-true}"
 SA_NAME="${SA_NAME:-living-tralee-sa}"
