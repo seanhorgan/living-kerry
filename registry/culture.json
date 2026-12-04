@@ -270,5 +270,74 @@
    "result": "HTTP 200; St John's timetable parsed (Mon-Fri 8.30/10/18.10, Sat, Sun)"
   },
   "limitations": "Timetables are prose on each parish page, so a reworded page yields fewer masses rather than errors. Holy days and Christmas schedules are not covered."
+ },
+ {
+  "auth": "None",
+  "pricing": "Free",
+  "rateLimit": "—",
+  "observedLatency": null,
+  "status": "unavailable",
+  "class": "near-real-time",
+  "id": "kerry-fc",
+  "name": "Kerry FC",
+  "provider": "Kerry FC",
+  "category": "Culture",
+  "docs": "https://kerryfc.ie/",
+  "endpoint": "https://kerryfc.ie/",
+  "dataType": "Fixtures, results and club news (League of Ireland First Division)",
+  "coverage": "Tralee (Mounthawk Park)",
+  "updateFrequency": "Weekly",
+  "license": "Club website",
+  "tested": {
+   "at": "2026-12-04",
+   "result": "kerryfc.ie and kerryfc.com both fail to connect from the fleet VM and from GCP (no DNS answer / connection reset)"
+  },
+  "limitations": "The club site is behind a host that refuses our IPs. Their news does surface in the local-news feeds, which is the current fallback."
+ },
+ {
+  "auth": "None",
+  "pricing": "Free",
+  "rateLimit": "—",
+  "observedLatency": null,
+  "status": "unavailable",
+  "class": "near-real-time",
+  "id": "tralee-harriers",
+  "name": "Tralee Harriers athletics club",
+  "provider": "Tralee Harriers AC",
+  "category": "Culture",
+  "docs": "https://www.traleeharriers.com/",
+  "endpoint": "https://www.traleeharriers.com/",
+  "dataType": "Training nights, fixtures and results",
+  "coverage": "Tralee",
+  "updateFrequency": "Weekly",
+  "license": "Club website",
+  "tested": {
+   "at": "2026-12-04",
+   "result": "traleeharriers.com fails to connect from both networks"
+  },
+  "limitations": "The club's public presence is a Facebook page; club fixtures also appear in the kerry-gaa/athletics pages we already poll."
+ },
+ {
+  "auth": "None",
+  "pricing": "Free",
+  "rateLimit": "—",
+  "observedLatency": null,
+  "status": "restricted",
+  "class": "near-real-time",
+  "id": "parkrun",
+  "name": "parkrun Tralee & Listowel",
+  "provider": "parkrun Ireland",
+  "category": "Culture",
+  "docs": "https://www.parkrun.ie/tralee/",
+  "endpoint": "https://www.parkrun.ie/tralee/results/latestresults/",
+  "dataType": "Weekly 5k results and attendance",
+  "coverage": "Tralee, Listowel",
+  "updateFrequency": "Weekly (Saturday)",
+  "license": "parkrun terms forbid automated collection",
+  "tested": {
+   "at": "2026-12-04",
+   "result": "HTTP 403/405 for non-browser clients; parkrun's terms prohibit scraping and its volunteer data must not be republished"
+  },
+  "limitations": "Deliberately not integrated: parkrun licenses its event data and asks that it not be harvested. Results are available by hand only."
  }
 ]
