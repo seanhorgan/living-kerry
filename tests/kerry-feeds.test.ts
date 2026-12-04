@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { gaaDate, parseFixtures, toEvents } from '../server/src/adapters/culture/kerry-gaa.ts';
 import { parseMeeting } from '../server/src/adapters/culture/greyhounds.ts';
 import { startupSchedule } from '../server/src/core/runtime.ts';
+import { localTime } from '../server/src/core/adapter.ts';
+import { parseNotices } from '../server/src/adapters/culture/rip-deaths.ts';
+import { dublinDay, massBlurb, nextMasses, parseMassTimes } from '../server/src/adapters/culture/parishes.ts';
 
 /** Markup copied from kerrygaa.ie/fixtures-results/ (4 Dec 2026), trimmed to the fields the parser reads. */
 const GAA = `
@@ -118,5 +121,58 @@ describe('cold-start stagger', () => {
   it('respects zero spread (all at once, as before)', () => {
     const d = startupSchedule([mk('a'), mk('b'), mk('c')], 0, []);
     expect(d).toEqual([0, 0, 0]);
+  });
+});
+
+describe('RIP.ie death notices', () => {
+  const html = `<html><body><script id="__NEXT_DATA__" type="application/json">${
+    JSON.stringify({ props: { pageProps: { deathNoticeRecentList: [
+      { id: 1, firstname: 'Michael (Mick)', surname: 'Cullen', nee: '', createdAt: '2026-12-03T09:00:00.000Z', county: { name: 'Dublin' }, town: { name: 'Dublin 8' } },
+      { id: 2, firstname: 'Nora', surname: 'Raymond', nee: 'O’Sullivan', createdAt: '2026-12-02T11:00:00.000Z', county: { name: 'Kerry' }, town: { name: 'Tralee' } },
+      { id: 3, firstname: 'Patsy', surname: 'Lynchehan', nee: '', createdAt: '2026-12-01T18:00:00.000Z', county: { name: 'Kerry' }, town: { name: 'Listowel' } },
+    ] } } })
+  }</script></body></html>`;
+
+  it('keeps only Kerry notices and reads name, town and date', () => {
+    const out = parseNotices(html);
+    expect(out).toHaveLength(2);
+    expect(out[0]).toMatchObject({ id: 2, firstname: 'Nora', surname: 'Raymond', nee: 'O’Sullivan', town: 'Tralee' });
+    expect(out[1].town).toBe('Listowel');
+  });
+
+  it('returns nothing rather than throwing on a page without the payload', () => {
+    expect(parseNotices('<html></html>')).toEqual([]);
+  });
+});
+
+describe('mass times parser', () => {
+  const blurb = "Mass Times The following Masses are Live Streamed from St. John's Church: Monday to Friday: Mass at 8.30am, 10am and 6.10pm Saturday: 10am and 6.10pm Sunday: Mass at 9am (as Gaeilge) 10.30am and 12 noon";
+
+  it('reads the weekday, Saturday and Sunday pattern', () => {
+    const m = parseMassTimes(blurb);
+    const key = (d: number, h: number, mm = 0) => m.some((x) => x.day === d && x.hh === h && x.mm === mm);
+    expect(key(1, 8, 30)).toBe(true);    // Mon 8.30am
+    expect(key(3, 10)).toBe(true);       // Wed 10am
+    expect(key(5, 18, 10)).toBe(true);   // Fri 6.10pm
+    expect(key(6, 22)).toBe(false);      // Saturday 10pm is not a mass
+    expect(key(0, 12)).toBe(true);       // Sunday noon
+    expect(key(0, 10, 30)).toBe(true);   // Sunday 10.30am
+  });
+
+  it('finds the next occurrences in Dublin time, skipping the one in the past', () => {
+    const m = parseMassTimes(blurb);
+    const now = localTime('2026-12-04T09:00:00')!;   // a Friday morning
+    const next = nextMasses(m, now, 2);
+    expect(next).toHaveLength(2);
+    expect(next[0]).toBeGreaterThan(now);
+    expect(dublinDay(next[0])).toBe(5);              // Friday 10am
+    expect(new Date(next[0]).toISOString()).toBe(new Date(localTime('2026-12-04T10:00:00')!).toISOString());
+  });
+
+  it('pulls the timetable out of the parish page text', () => {
+    const html = `<div><h2>Mass Times</h2><p>${blurb.replace('Mass Times ', '')}</p><h3>Parish Centre Opening Hours</h3></div>`;
+    const out = massBlurb(html);
+    expect(out).toContain('Monday to Friday');
+    expect(out).not.toContain('Opening Hours');
   });
 });

@@ -6,6 +6,7 @@ const FEEDS: [string, string, string][] = [
   ['tralee-today', 'Tralee Today', 'https://traleetoday.ie/feed/'],
   ['radio-kerry', 'Radio Kerry', 'https://www.radiokerry.ie/feed'],
   ['killarney-advertiser', 'Killarney Advertiser', 'https://www.killarneyadvertiser.ie/feed/'],
+  ['diocese-kerry', 'Diocese of Kerry', 'https://www.dioceseofkerry.ie/feed/'],
 ];
 
 /** Local County Kerry journalism (Tralee Today and Radio Kerry RSS), pinned to mentioned landmarks/towns. */
@@ -26,7 +27,7 @@ export default defineAdapter({
         if (!title || now - t > 72 * 3600e3) continue;
         const v = matchVenue(`${title} ${desc}`);
         const isTralee = /tralee|fenit|blennerville|banna|ardfert|ballyheigue|oakpark|caherslee|ballymullen|mounthawk|stack park|siamsa/i.test(`${title} ${desc}`);
-        if (!v && !isTralee && (slug === 'radio-kerry' || slug === 'killarney-advertiser')) continue;
+        if (!v && !isTralee && (slug === 'radio-kerry' || slug === 'killarney-advertiser' || slug === 'diocese-kerry')) continue;
         ev.push({
           id: `local-news:${slug}-${Buffer.from(link || title).toString('base64url').slice(0, 14)}`,
           kind: 'news', source: 'local-news', basis: 'observed', title, detail: desc || undefined,

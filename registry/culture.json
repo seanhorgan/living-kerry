@@ -201,5 +201,74 @@
   "class": "near-real-time",
   "observedLatency": null,
   "status": "integrated"
+ },
+ {
+  "id": "rip-deaths",
+  "name": "Kerry death notices (RIP.ie)",
+  "provider": "RIP.ie",
+  "category": "Culture",
+  "docs": "https://rip.ie/death-notice/county/kerry",
+  "endpoint": "https://rip.ie/death-notice/recent",
+  "dataType": "Death notices for County Kerry: name, home town and date posted",
+  "coverage": "County Kerry",
+  "auth": "None",
+  "pricing": "Free",
+  "rateLimit": "One page per hour",
+  "updateFrequency": "60 minutes",
+  "observedLatency": null,
+  "license": "Public web page (RIP.ie); names and towns only, no notice body",
+  "class": "near-real-time",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-04",
+   "result": "HTTP 200; 480 recent notices, Kerry subset parsed"
+  },
+  "limitations": "Reads the __NEXT_DATA__ payload of the recent-notices page (no API). Funeral details are not included, only name and town."
+ },
+ {
+  "id": "warriors",
+  "name": "Tralee Warriors basketball club",
+  "provider": "Tralee Warriors",
+  "category": "Culture",
+  "docs": "https://traleewarriors.com/",
+  "endpoint": "https://www.traleewarriors.com/wp-json/wp/v2/posts",
+  "dataType": "Match reports and club news for Garvey's Tralee Warriors (men) and Uniquely Tralee Warriors (women)",
+  "coverage": "Tralee & Castleisland",
+  "auth": "None",
+  "pricing": "Free",
+  "rateLimit": "Polite polling",
+  "updateFrequency": "45 minutes",
+  "observedLatency": null,
+  "license": "Public WordPress REST (titles & excerpts)",
+  "class": "near-real-time",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-04",
+   "result": "HTTP 200 JSON; latest match report 30 Nov 2026"
+  },
+  "limitations": "News and match reports; the club's fixtures table is rendered client-side and not included."
+ },
+ {
+  "id": "parishes",
+  "name": "Mass times, Tralee pastoral area",
+  "provider": "Diocese of Kerry",
+  "category": "Culture",
+  "docs": "https://www.dioceseofkerry.ie/parish/st-johns/",
+  "endpoint": "https://www.dioceseofkerry.ie/wp-json/wp/v2/parish",
+  "dataType": "Weekly mass timetable per parish (St John's, Our Lady & St Brendan's, Spa) with the next two masses",
+  "coverage": "Tralee",
+  "auth": "None",
+  "pricing": "Free",
+  "rateLimit": "Parish pages every 6 hours",
+  "updateFrequency": "6 hours",
+  "observedLatency": null,
+  "license": "Public web pages (Diocese of Kerry)",
+  "class": "scheduled",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-04",
+   "result": "HTTP 200; St John's timetable parsed (Mon-Fri 8.30/10/18.10, Sat, Sun)"
+  },
+  "limitations": "Timetables are prose on each parish page, so a reworded page yields fewer masses rather than errors. Holy days and Christmas schedules are not covered."
  }
 ]
