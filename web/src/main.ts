@@ -30,12 +30,12 @@ const canvas = document.getElementById('city') as HTMLCanvasElement;
 let en!: Engine;
 try { en = new Engine(canvas, !!sess('force')); } catch (e) { fallback(e instanceof SoftwareOnly ? 'This browser is drawing without a graphics card, so the live 3D map would crawl.' : 'Living Kerry needs WebGL 2, which this browser does not offer.', e instanceof SoftwareOnly); }
 en.setQuality(sess('lost') ? 'mini' : pref('quality', 'auto')); en.post.dof = pref('dof', true) ? 1 : 0; U.uPlain.value = pref('plain', false) ? 1 : 0;
-// First view: Tralee Town Centre & Town Park in the foreground, looking WSW over Blennerville Windmill, Slieve Mish & Tralee Bay
-// Open on the county, not the town: the bake covers 51.57-52.58N, -10.53..-9.02E, whose centre is
-// about 5 km west and 22 km south of Tralee in the local metric frame (x east, z south).
-const COUNTY = { x: -5000, z: 21800 };
-const OPENING = isPhone() ? { ...COUNTY, dist: 40000, az: 245, tilt: 34 } : { ...COUNTY, dist: 34000, az: 245, tilt: 38 };
-const OPEN_FROM = { dist: OPENING.dist * 1.24, az: OPENING.az - 16, tilt: OPENING.tilt + 5 };
+// First view: over Tralee Town Centre with north at the top of the screen.
+// The camera's `az` is the compass bearing it looks toward, so az 0 looks north and the screen's up
+// direction is north. Tralee is the local frame's origin (shared/model.ts CENTER), hence x/z 0.
+const TOWN = { x: 0, z: 0 };
+const OPENING = isPhone() ? { ...TOWN, dist: 13000, az: 0, tilt: 34 } : { ...TOWN, dist: 9000, az: 0, tilt: 36 };
+const OPEN_FROM = { ...OPENING, dist: OPENING.dist * 1.35, tilt: OPENING.tilt + 4 };
 // Shareable camera in the URL hash
 const hash = /^#([-\d.]+),([-\d.]+),([\d.]+),([-\d.]+),([\d.]+)/.exec(location.hash);
 en.rig.snap(hash ? { x: +hash[1], z: +hash[2], dist: +hash[3], az: +hash[4], tilt: +hash[5] } : { ...OPENING, ...OPEN_FROM });
