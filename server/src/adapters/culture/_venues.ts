@@ -66,3 +66,38 @@ export function matchVenue(text: string | undefined | null, city?: string): Venu
   }
   return best;
 }
+
+/** Town centres for county-wide feeds that only publish a placename (death notices, fixtures). */
+export const TOWN_COORDS: Record<string, { lat: number; lon: number }> = {
+  tralee: { lat: 52.2713, lon: -9.7016 },
+  listowel: { lat: 52.4446, lon: -9.4856 },
+  killarney: { lat: 52.0599, lon: -9.5044 },
+  dingle: { lat: 52.1409, lon: -10.2686 },
+  castleisland: { lat: 52.2286, lon: -9.4648 },
+  killorglin: { lat: 52.1066, lon: -9.7845 },
+  kenmare: { lat: 51.8801, lon: -9.5836 },
+  ballybunion: { lat: 52.5103, lon: -9.6722 },
+  waterville: { lat: 51.8294, lon: -10.1722 },
+  cahirciveen: { lat: 51.9480, lon: -10.2219 },
+  cahersiveen: { lat: 51.9480, lon: -10.2219 },
+  sneem: { lat: 51.8383, lon: -9.9014 },
+  milltown: { lat: 52.1861, lon: -9.7199 },
+  castlemaine: { lat: 52.1697, lon: -9.7117 },
+  ballyheigue: { lat: 52.3903, lon: -9.8277 },
+  ballyduff: { lat: 52.3692, lon: -9.6631 },
+  ardfert: { lat: 52.3233, lon: -9.7836 },
+  abbeydorney: { lat: 52.3506, lon: -9.6856 },
+  lixnaw: { lat: 52.4097, lon: -9.6186 },
+  ballylongford: { lat: 52.5500, lon: -9.4833 },
+  tarbert: { lat: 52.5719, lon: -9.3750 },
+  glenbeigh: { lat: 52.0536, lon: -9.9389 },
+  kerry: { lat: 52.2713, lon: -9.7016 },
+};
+
+export function townCoord(name?: string): { lat: number; lon: number } | undefined {
+  if (!name) return undefined;
+  const key = name.toLowerCase().replace(/[,.]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (TOWN_COORDS[key]) return TOWN_COORDS[key];
+  const hit = Object.keys(TOWN_COORDS).sort((a, b) => b.length - a.length).find((k) => key.includes(k));
+  return hit ? TOWN_COORDS[hit] : undefined;
+}

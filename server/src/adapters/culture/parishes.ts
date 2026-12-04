@@ -145,7 +145,7 @@ export default defineAdapter({
         source: 'parishes',
         basis: 'observed',
         title: `Mass at ${name} — ${hhmm(times[0])}`,
-        detail: `${blurb.slice(0, 200)}`,
+        detail: blurb.replace(/^mass times\s*/i, '').replace(/see our latest newsletter\s*click here\s*/i, '').slice(0, 200),
         lat: v?.lat ?? CENTER.lat,
         lon: v?.lon ?? CENTER.lon,
         place: name,

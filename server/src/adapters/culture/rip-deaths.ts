@@ -1,6 +1,6 @@
 import { defineAdapter, plain, type AdapterContext } from '../../core/adapter.ts';
 import { CENTER, type CityEvent } from '../../../../shared/model.ts';
-import { matchVenue } from './_venues.ts';
+import { matchVenue, townCoord } from './_venues.ts';
 
 /** Death notices for County Kerry from RIP.ie, the notice board most Irish families actually use.
  *  The site is Next.js: the rendered page carries the whole recent list as __NEXT_DATA__, so one
@@ -46,7 +46,7 @@ export default defineAdapter({
     const now = Date.now();
     const ev: CityEvent[] = notices.slice(0, 40).map((n) => {
       const t = Date.parse(n.createdAt) || now;
-      const v = matchVenue(n.town) ?? matchVenue('tralee');
+      const v = townCoord(n.town) ?? matchVenue(n.town) ?? matchVenue('tralee');
       const name = `${n.firstname} ${n.surname}`.trim();
       return {
         id: `rip-deaths:${n.id}`,
