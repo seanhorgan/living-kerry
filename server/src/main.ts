@@ -34,8 +34,12 @@ const runners = adapters.map((a) => new Runner(a, store, db));
 console.log(`${adapters.length} adapters, ${registry.length} registry records`);
 // moving things first, everything else staggered so start-up is gentle on everyone
 // Cold start is the one moment every adapter fetches at once; spread it instead of firing in 220 ms steps.
-const STARTUP_SPREAD_MS = Math.max(0, +(process.env.STARTUP_SPREAD_MS ?? 90_000));
-const HEAVY = new Set(['kerry-gaa', 'local-news', 'kerry-planning', 'osm-changesets', 'kerry-ev', 'tfi-vehicles']);
+const STARTUP_SPREAD_MS = Math.max(0, +(process.env.STARTUP_SPREAD_MS ?? 180_000));
+const HEAVY = new Set([
+  'kerry-gaa', 'local-news', 'kerry-planning', 'osm-changesets', 'kerry-ev', 'tfi-vehicles',
+  // 918 kB of Next.js payload, and six parish pages fetched in sequence
+  'rip-deaths', 'parishes',
+]);
 const startPolling = () => {
   const ordered = runners.slice().sort((a, b) => a.adapter.intervalMs - b.adapter.intervalMs);
   const delays = startupSchedule(ordered.map((r) => r.adapter), STARTUP_SPREAD_MS, HEAVY);

@@ -1,0 +1,577 @@
+{
+"generatedAt": "2026-12-04T05:40:00Z",
+"source": "OpenStreetMap via Overpass, ODbL",
+"elements": [
+{
+"id": 2262773478,
+"type": "node",
+"lat": 52.2669334,
+"lon": -9.7095925,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 3916949450,
+"type": "node",
+"lat": 52.45243,
+"lon": -9.0612182,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 4368591955,
+"type": "node",
+"lat": 51.7499691,
+"lon": -9.5531841,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 4893798610,
+"type": "node",
+"lat": 52.2680613,
+"lon": -9.7077838,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 5598638808,
+"type": "node",
+"lat": 51.6817422,
+"lon": -9.4571008,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 6417900096,
+"type": "node",
+"lat": 52.4486997,
+"lon": -9.0531042,
+"tags": {
+"name": "ESB Electric Vehicle Fast Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 6418076780,
+"type": "node",
+"lat": 52.0133859,
+"lon": -10.0985341,
+"tags": {
+"name": "Tesla Destination Charger",
+"operator": "Golden's of Kells",
+"brand": "Tesla, Inc.",
+"capacity": "3",
+"fee": "no"
+}
+},
+{
+"id": 7203269885,
+"type": "node",
+"lat": 51.8392459,
+"lon": -9.9013172,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 7551217623,
+"type": "node",
+"lat": 52.0595233,
+"lon": -9.5072378,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217624,
+"type": "node",
+"lat": 52.0529655,
+"lon": -9.5071412,
+"tags": {
+"name": "ESB Electric Vehicle Fast Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217648,
+"type": "node",
+"lat": 51.9467656,
+"lon": -10.2268809,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB Group",
+"brand": "ESB ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217649,
+"type": "node",
+"lat": 52.1073029,
+"lon": -9.7861426,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217650,
+"type": "node",
+"lat": 52.1381588,
+"lon": -10.2692461,
+"tags": {
+"name": "ESB Luchtóir Feithiclí leictreach",
+"operator": "ESB",
+"brand": "ecars",
+"capacity": "4",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217651,
+"type": "node",
+"lat": 52.2610116,
+"lon": -9.7150908,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217652,
+"type": "node",
+"lat": 52.2710759,
+"lon": -9.7099596,
+"tags": {
+"name": "ESB Electric Vehicle Fast Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7551217653,
+"type": "node",
+"lat": 52.2709591,
+"lon": -9.6998646,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 7762068467,
+"type": "node",
+"lat": 52.0602527,
+"lon": -9.4839119,
+"tags": {
+"name": "Tesla Destination Charger",
+"operator": "Hotel Killarney",
+"brand": "Tesla, Inc.",
+"capacity": "3",
+"fee": "no",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 8257668785,
+"type": "node",
+"lat": 51.8345074,
+"lon": -9.8997404,
+"tags": {
+"name": "Tesla Destination Charger",
+"operator": "Sneem Hotel",
+"brand": "Tesla, Inc.",
+"capacity": "2",
+"fee": "no"
+}
+},
+{
+"id": 8437344214,
+"type": "node",
+"lat": 51.884191,
+"lon": -9.5896157,
+"tags": {
+"name": "ESB Electric Vehicle Fast Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 8510175274,
+"type": "node",
+"lat": 51.7216116,
+"lon": -9.1114915,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 8510175276,
+"type": "node",
+"lat": 51.6506749,
+"lon": -9.9106163,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 8886906273,
+"type": "node",
+"lat": 52.2708676,
+"lon": -9.7065952,
+"tags": {
+"name": "EO Charge Point",
+"operator": "EO",
+"capacity": "2",
+"fee": "no"
+}
+},
+{
+"id": 9051104226,
+"type": "node",
+"lat": 51.8779116,
+"lon": -9.5805829,
+"tags": {
+"name": "EasyGo Charging Station",
+"operator": "EasyGo",
+"capacity": "1",
+"fee": "no"
+}
+},
+{
+"id": 9053068907,
+"type": "node",
+"lat": 52.019032,
+"lon": -9.5008475,
+"tags": {
+"name": "EVBox Charging Station",
+"operator": "EVBox",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 9055653870,
+"type": "node",
+"lat": 52.0635091,
+"lon": -9.4952344,
+"tags": {
+"name": "ESB Electric Vehicle Charge Point",
+"operator": "ESB ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 9055653871,
+"type": "node",
+"lat": 52.0590272,
+"lon": -9.5033677,
+"tags": {
+"name": "Porsche Destination Charging",
+"operator": "Porsche",
+"brand": "Porsche",
+"capacity": "2",
+"fee": "no"
+}
+},
+{
+"id": 9055653872,
+"type": "node",
+"lat": 52.0580404,
+"lon": -9.5049771,
+"tags": {
+"name": "Porsche Destination Charging",
+"operator": "Porsche",
+"brand": "Porsche",
+"capacity": "2",
+"fee": "no"
+}
+},
+{
+"id": 9055653873,
+"type": "node",
+"lat": 52.0570767,
+"lon": -9.5061658,
+"tags": {
+"name": "EasyGo Charging Station",
+"operator": "EasyGo",
+"capacity": "1"
+}
+},
+{
+"id": 9055653874,
+"type": "node",
+"lat": 52.0575282,
+"lon": -9.509775,
+"tags": {
+"name": "EasyGo Charging Station",
+"operator": "EasyGo",
+"capacity": "1"
+}
+},
+{
+"id": 9389312691,
+"type": "node",
+"lat": 52.0448645,
+"lon": -9.5036452,
+"tags": {
+"name": "eStation Charge Point",
+"operator": "The Gleneagle Hotel",
+"brand": "eStation",
+"capacity": "2",
+"fee": "no"
+}
+},
+{
+"id": 9883717705,
+"type": "node",
+"lat": 51.6796222,
+"lon": -9.4613315,
+"tags": {
+"name": "EasyGo Charging Station",
+"operator": "EasyGo",
+"capacity": "1",
+"fee": "yes"
+}
+},
+{
+"id": 11112561659,
+"type": "node",
+"lat": 52.1394316,
+"lon": -10.2788257,
+"tags": {
+"name": "ESB Electric Vehicle Fast Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 11295195336,
+"type": "node",
+"lat": 52.0596995,
+"lon": -9.481069,
+"tags": {
+"name": "ESB Electric Vehicle High Power Charge Point",
+"operator": "ESB Group",
+"brand": "ESB ecars",
+"capacity": "4",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 11619668606,
+"type": "node",
+"lat": 52.26925,
+"lon": -9.7123247,
+"tags": {
+"name": "EasyGo Fast Charger",
+"operator": "EasyGo",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 11619826184,
+"type": "node",
+"lat": 52.2709313,
+"lon": -9.699808,
+"tags": {
+"name": "ePower EV Quick Charger",
+"operator": "ePower",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 11621607599,
+"type": "node",
+"lat": 51.8715981,
+"lon": -9.6442783,
+"tags": {
+"operator": "Clenergy EV",
+"capacity": "2",
+"fee": "yes"
+}
+},
+{
+"id": 11626597518,
+"type": "node",
+"lat": 52.2659644,
+"lon": -9.6832748,
+"tags": {
+"name": "ESB Electric Vehicle High Power Charge Point",
+"operator": "ESB Group",
+"brand": "ecars",
+"capacity": "3",
+"fee": "yes"
+}
+},
+{
+"id": 11626627083,
+"type": "node",
+"lat": 51.9402244,
+"lon": -10.2378137,
+"tags": {
+"name": "ESB Electric Vehicle High Power Charge Point",
+"operator": "ESB Group",
+"brand": "ESB ecars",
+"capacity": "3",
+"fee": "yes"
+}
+},
+{
+"id": 11741497222,
+"type": "node",
+"lat": 52.4489239,
+"lon": -9.4841876,
+"tags": {
+"operator": "ESB Group",
+"brand": "ecars"
+}
+},
+{
+"id": 13024268273,
+"type": "node",
+"lat": 51.9456449,
+"lon": -10.2296776,
+"tags": {
+"operator": "Shell Recharge",
+"brand": "Shell Recharge",
+"capacity": "4"
+}
+},
+{
+"id": 13171772556,
+"type": "node",
+"lat": 52.0572053,
+"lon": -9.5112682,
+"tags": {}
+},
+{
+"id": 13840950217,
+"type": "node",
+"lat": 52.2625434,
+"lon": -9.6928214,
+"tags": {}
+},
+{
+"id": 13950301223,
+"type": "node",
+"lat": 51.8791801,
+"lon": -9.5804928,
+"tags": {
+"name": "E-Bike Charging"
+}
+},
+{
+"id": 13950301224,
+"type": "node",
+"lat": 51.8791527,
+"lon": -9.580589,
+"tags": {
+"name": "E-Bike Charging"
+}
+},
+{
+"id": 13950301225,
+"type": "node",
+"lat": 51.8791721,
+"lon": -9.5805433,
+"tags": {
+"name": "E-Bike Charging"
+}
+},
+{
+"id": 14142882503,
+"type": "node",
+"lat": 52.2302271,
+"lon": -9.4658885,
+"tags": {
+"operator": "ESB",
+"opening_hours": "24/7"
+}
+},
+{
+"id": 1255387587,
+"type": "way",
+"lat": 52.2606935,
+"lon": -9.6591002,
+"tags": {
+"name": "Tralee Supercharger",
+"operator": "Tesla",
+"brand": "Tesla Supercharger",
+"capacity": "4",
+"fee": "yes",
+"opening_hours": "24/7"
+}
+}
+]
+}
